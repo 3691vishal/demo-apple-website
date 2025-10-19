@@ -93,6 +93,10 @@ public class HomePage extends TestBase {
 		return driver.getTitle();
 	}
 	
+	public WebElement scrollAndViewpdf() {
+		return iPhone17ProPDFViewButton;
+	}
+	
 	public boolean validateHomePageLogo() {
 		return AppleLogo.isDisplayed();
 	}

@@ -1,8 +1,10 @@
 package com.qa.applewebsite.testcases;
 
+import org.openqa.selenium.JavascriptExecutor;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
 
 import com.qa.applewebsite.base.*;
@@ -22,7 +24,7 @@ public class HomePageTest extends TestBase {
 		homePage = new HomePage();
 
 	}
-
+	
 	@Test(priority = 1)
 	public void TC_homePageTitleCheck() {
 		String Actualtitle = homePage.validateHomePageTitle();
@@ -37,6 +39,19 @@ public class HomePageTest extends TestBase {
 	}
 	
 	@Test (priority = 3)
+	public void PageDownScrollAndWait() {
+		JavascriptExecutor js = (JavascriptExecutor) driver;
+		try {
+			Thread.sleep(2000);
+			js.executeScript("arguments[0].scrollIntoView(true);", homePage.scrollAndViewpdf());
+			Thread.sleep(2000);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
+		
+	}
 	
 	
 	@AfterMethod
