@@ -24,7 +24,7 @@ public class HomePageTest extends TestBase {
 		homePage = new HomePage();
 
 	}
-	
+
 	@Test(priority = 1)
 	public void TC_homePageTitleCheck() {
 		String Actualtitle = homePage.validateHomePageTitle();
@@ -37,8 +37,8 @@ public class HomePageTest extends TestBase {
 		boolean LogoStatus = homePage.validateHomePageLogo();
 		Assert.assertTrue(LogoStatus);
 	}
-	
-	@Test (priority = 3)
+
+	@Test(priority = 3)
 	public void PageDownScrollAndWait() {
 		JavascriptExecutor js = (JavascriptExecutor) driver;
 		try {
@@ -49,11 +49,15 @@ public class HomePageTest extends TestBase {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-		
-		
+
 	}
-	
-	
+
+	@Test(priority = 4)
+
+	public void HoverOverNavigationLinks() throws InterruptedException {
+		homePage.MoveBetweenGlobalLinks();
+	}
+
 	@AfterMethod
 	public void tearDown() {
 

@@ -1,10 +1,14 @@
 package com.qa.applewebsite.pages;
 
+import java.util.Arrays;
+import java.util.List;
+
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 
 import com.qa.applewebsite.base.TestBase;
+import com.qa.applewebsite.util.TestUtil;
 
 public class HomePage extends TestBase {
 
@@ -53,7 +57,7 @@ public class HomePage extends TestBase {
 	WebElement globalnav_Accessories;
 
 //Support
-	@FindBy(xpath = "//a[@class='globalnav-link globalnav-submenu-trigger-link globalnav-link-support]")
+	@FindBy(xpath = "//a[@class='globalnav-link globalnav-submenu-trigger-link globalnav-link-support']")
 	WebElement globalnav_Support;
 
 //Limited Offer Ribbon text
@@ -87,16 +91,16 @@ public class HomePage extends TestBase {
 	public HomePage() {
 		PageFactory.initElements(driver, this); // this keyword will means current class object
 	}
-	
+
 	/* Actions - Methods */
 	public String validateHomePageTitle() {
 		return driver.getTitle();
 	}
-	
+
 	public WebElement scrollAndViewpdf() {
 		return iPhone17ProPDFViewButton;
 	}
-	
+
 	public boolean validateHomePageLogo() {
 		return AppleLogo.isDisplayed();
 	}
@@ -129,6 +133,17 @@ public class HomePage extends TestBase {
 
 	public String validateFooterPhoneNo() {
 		return FooterPhoneNo.getText();
+	}
+
+	public void MoveBetweenGlobalLinks() throws InterruptedException {
+
+		List<WebElement> navLinks = Arrays.asList(globalnav_Store, globalnav_MAC, globalnav_iPhone, globalnav_TVHome,
+				globalnav_Watch, globalnav_Support);
+
+		for (WebElement link : navLinks) {
+			TestUtil.MoveToElement(link);
+			Thread.sleep(2000);
+		}
 	}
 
 }
